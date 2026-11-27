@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- Seminar Hall Booking System | Foundations of Full Stack (26CS102) | R.M.K. Engineering College -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Online seminar hall booking system for R.M.K. Engineering College">
+  <title>Seminar Hall Booking System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ========== HEADER & NAVIGATION ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <span>Seminar Hall Booking</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation menu">&#9776;</button>
+      <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark mode" title="Toggle dark mode">&#9790;</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#halls">Halls</a></li>
+          <li><a href="#book">Book a Hall</a></li>
+          <li><a href="#bookings">Bookings</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== HERO ========== -->
+    <section id="home" class="hero">
+      <div class="container">
+        <h1>Book a hall for your <span id="typed" class="typed" aria-live="off">lecture</span><span class="cursor" aria-hidden="true">|</span></h1>
+        <p class="lead">Browse halls, check availability and reserve your slot online. No paperwork, no clashes.</p>
+        <a class="btn btn-primary" href="#book">Book Now</a>
+        <a class="btn btn-outline" href="#halls">View Halls</a>
+        <ul class="stats" aria-label="Live statistics">
+          <li><strong id="statHalls">0</strong><span>Halls</span></li>
+          <li><strong id="statBookings">0</strong><span>Bookings</span></li>
+          <li><strong id="statSeats">0</strong><span>Total Seats</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== HALLS (data loaded with Fetch API) ========== -->
+    <section id="halls" class="section">
+      <div class="container">
+        <h2>Available Halls</h2>
+        <form class="filters" id="filterForm" aria-label="Filter halls">
+          <div class="field">
+            <label for="searchBox">Search</label>
+            <input type="search" id="searchBox" placeholder="Hall name or facility">
+          </div>
+          <div class="field">
+            <label for="typeFilter">Hall type</label>
+            <select id="typeFilter"><option value="all">All types</option></select>
+          </div>
+          <div class="field">
+            <label for="capFilter">Minimum capacity</label>
+            <input type="number" id="capFilter" min="0" step="10" placeholder="e.g. 100">
+          </div>
+          <div class="field">
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="name">Name (A-Z)</option>
+              <option value="capDesc">Capacity (high to low)</option>
+              <option value="capAsc">Capacity (low to high)</option>
+            </select>
+          </div>
+        </form>
+        <p id="hallsStatus" class="status" role="status" aria-live="polite">Loading halls...</p>
+        <div id="hallGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- ========== BOOKING FORM ========== -->
+    <section id="book" class="section alt">
+      <div class="container narrow">
+        <h2>Book a Hall</h2>
+        <form id="bookingForm" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="name">Full name *</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+              <small class="error" id="nameError"></small>
+            </div>
+            <div class="field">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+              <small class="error" id="emailError"></small>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="department">Department *</label>
+              <select id="department" name="department" required>
+                <option value="">Select department</option>
+                <option>CSE</option><option>IT</option><option>ECE</option><option>EEE</option>
+                <option>MECH</option><option>CIVIL</option><option>AI&amp;DS</option><option>Administration</option>
+              </select>
+              <small class="error" id="departmentError"></small>
+            </div>
+            <div class="field">
+              <label for="hallSelect">Hall *</label>
+              <select id="hallSelect" name="hallId" required>
+                <option value="">Select hall</option>
+              </select>
+              <small class="error" id="hallSelectError"></small>
+            </div>
+          </div>
+          <div class="row three">
+            <div class="field">
+              <label for="date">Date *</label>
+              <input type="date" id="date" name="date" required>
+              <small class="error" id="dateError"></small>
+            </div>
+            <div class="field">
+              <label for="start">Start time *</label>
+              <input type="time" id="start" name="start" min="08:00" max="18:00" required>
+              <small class="error" id="startError"></small>
+            </div>
+            <div class="field">
+              <label for="end">End time *</label>
+              <input type="time" id="end" name="end" min="08:00" max="18:00" required>
+              <small class="error" id="endError"></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="attendees">Expected attendees *</label>
+            <input type="number" id="attendees" name="attendees" min="1" required>
+            <small class="error" id="attendeesError"></small>
+          </div>
+          <div class="field">
+            <label for="purpose">Purpose of event *</label>
+            <textarea id="purpose" name="purpose" rows="3" maxlength="200" placeholder="Minimum 10 characters" required></textarea>
+            <small class="counter" id="purposeCount">0 / 200</small>
+            <small class="error" id="purposeError"></small>
+          </div>
+
+          <p id="availabilityInfo" class="info" role="status" aria-live="polite"></p>
+          <div class="timeline" id="timeline" hidden>
+            <div class="tl-bar" id="tlBar"></div>
+            <div class="tl-scale" id="tlScale" aria-hidden="true"></div>
+            <ul class="tl-legend">
+              <li><i class="dot booked"></i> Booked</li>
+              <li><i class="dot preview"></i> Your slot</li>
+              <li><i class="dot clash"></i> Clash</li>
+            </ul>
+          </div>
+          <p id="formMessage" class="status" role="alert"></p>
+
+          <button type="submit" class="btn btn-primary">Confirm Booking</button>
+          <button type="reset" class="btn btn-outline" id="resetBtn">Reset</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== BOOKINGS TABLE ========== -->
+    <section id="bookings" class="section">
+      <div class="container">
+        <h2>All Bookings</h2>
+        <div class="toolbar">
+          <div class="field">
+            <label for="bookingSearch">Search bookings</label>
+            <input type="search" id="bookingSearch" placeholder="Name, hall, department or ID">
+          </div>
+          <button type="button" class="btn btn-primary" id="exportBtn">Download CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table id="bookingTable">
+            <caption class="sr-only">List of seminar hall bookings</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th><th scope="col">Hall</th><th scope="col">Date</th>
+                <th scope="col">Time</th><th scope="col">Booked by</th><th scope="col">Status</th><th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookingBody"></tbody>
+          </table>
+        </div>
+        <p id="emptyMsg" class="status" hidden>No bookings yet.</p>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="section alt">
+      <div class="container narrow">
+        <h2>Contact the Administrator</h2>
+        <address>
+          Seminar Hall Administrator<br>
+          R.M.K. Engineering College, Kavaraipettai, Tamil Nadu<br>
+          Email: <a href="mailto:halls@rmkec.ac.in">halls@rmkec.ac.in</a>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Seminar Hall Booking System | Foundations of Full Stack (26CS102)</p>
+    </div>
+  </footer>
+
+  <!-- Hall details pop-up (native <dialog> element) -->
+  <dialog id="hallModal" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle"></h2>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close details">&times;</button>
+    </div>
+    <div id="modalBody"></div>
+  </dialog>
+
+  <div id="toastBox" class="toast-box" aria-live="polite" aria-atomic="false"></div>
+  <button type="button" id="toTop" class="to-top" aria-label="Back to top" hidden>&uarr;</button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

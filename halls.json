@@ -1,0 +1,10 @@
+{
+  "halls": [
+    { "id": "H1", "name": "Dr. APJ Abdul Kalam Auditorium", "block": "Main Block", "floor": "Ground Floor", "capacity": 600, "type": "Auditorium", "facilities": ["Projector", "Air Conditioning", "Sound System", "Stage", "Live Streaming"] },
+    { "id": "H2", "name": "Visvesvaraya Seminar Hall", "block": "Academic Block A", "floor": "First Floor", "capacity": 250, "type": "Seminar Hall", "facilities": ["Projector", "Air Conditioning", "Podium Mic", "Wi-Fi"] },
+    { "id": "H3", "name": "Ramanujan Seminar Hall", "block": "Academic Block B", "floor": "Second Floor", "capacity": 150, "type": "Seminar Hall", "facilities": ["Smart Board", "Air Conditioning", "Wi-Fi"] },
+    { "id": "H4", "name": "CSE Department Seminar Hall", "block": "CSE Block", "floor": "Third Floor", "capacity": 120, "type": "Department Hall", "facilities": ["Projector", "Wi-Fi", "Whiteboard"] },
+    { "id": "H5", "name": "IT Department Seminar Hall", "block": "IT Block", "floor": "Second Floor", "capacity": 100, "type": "Department Hall", "facilities": ["Projector", "Air Conditioning", "Wi-Fi"] },
+    { "id": "H6", "name": "Conference Room", "block": "Administrative Block", "floor": "First Floor", "capacity": 40, "type": "Conference Room", "facilities": ["Video Conferencing", "Air Conditioning", "Wi-Fi"] }
+  ]
+}
