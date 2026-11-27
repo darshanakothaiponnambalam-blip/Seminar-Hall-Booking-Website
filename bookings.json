@@ -1,7 +1,5 @@
 {
   "bookings": [
-    { "id": "BK-1001", "hallId": "H1", "name": "Dr. S. Meenakshi", "email": "meenakshi@rmkec.ac.in", "department": "ECE", "date": "2026-12-03", "start": "09:00", "end": "13:00", "attendees": 450, "purpose": "National level symposium on VLSI design", "status": "Approved" },
-    { "id": "BK-1002", "hallId": "H2", "name": "Prof. R. Karthik", "email": "karthik@rmkec.ac.in", "department": "IT", "date": "2026-12-04", "start": "10:00", "end": "12:00", "attendees": 180, "purpose": "Guest lecture on Cloud Computing", "status": "Approved" },
-    { "id": "BK-1003", "hallId": "H3", "name": "Ms. P. Lakshmi", "email": "lakshmi@rmkec.ac.in", "department": "CSE", "date": "2026-12-04", "start": "14:00", "end": "16:30", "attendees": 90, "purpose": "Placement training workshop", "status": "Approved" }
+    { "id": " ", "hallId": " ", "name": " ", "email": " ", "department": " ", "date": " ", "start": " ", "end": " ", "attendees": " ", "purpose": " ", "status": " " }
   ]
 }
